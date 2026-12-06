@@ -1,3 +1,4 @@
+using MonsterSiren.Api.Helpers;
 using MonsterSiren.Api.Models.Album;
 using MonsterSiren.Api.Models.News;
 
@@ -24,7 +25,7 @@ public static class SearchService
         }
 
         Stream jsonStream = await HttpClientProvider.HttpClient.GetStreamAsync($"search?keyword={keyword}");
-        ResponsePackage<SearchAlbumAndNewsResult> result = await JsonSerializer.DeserializeAsync<ResponsePackage<SearchAlbumAndNewsResult>>(jsonStream, CommonValues.DefaultJsonSerializerOptions);
+        ResponsePackage<SearchAlbumAndNewsResult> result = await JsonSerializer.DeserializeAsync(jsonStream, MsrSerializerContext.Default.ResponsePackageSearchAlbumAndNewsResult);
 
         if (result.IsSuccess())
         {
@@ -52,7 +53,7 @@ public static class SearchService
         }
 
         Stream jsonStream = await HttpClientProvider.HttpClient.GetStreamAsync($"search/album?keyword={keyword}");
-        ResponsePackage<ListPackage<AlbumInfo>> result = await JsonSerializer.DeserializeAsync<ResponsePackage<ListPackage<AlbumInfo>>>(jsonStream, CommonValues.DefaultJsonSerializerOptions);
+        ResponsePackage<ListPackage<AlbumInfo>> result = await JsonSerializer.DeserializeAsync(jsonStream, MsrSerializerContext.Default.ResponsePackageListPackageAlbumInfo);
 
         if (result.IsSuccess())
         {
@@ -86,7 +87,7 @@ public static class SearchService
         }
 
         Stream jsonStream = await HttpClientProvider.HttpClient.GetStreamAsync($"search/album?keyword={keyword}&lastCid={lastCid}");
-        ResponsePackage<ListPackage<AlbumInfo>> result = await JsonSerializer.DeserializeAsync<ResponsePackage<ListPackage<AlbumInfo>>>(jsonStream, CommonValues.DefaultJsonSerializerOptions);
+        ResponsePackage<ListPackage<AlbumInfo>> result = await JsonSerializer.DeserializeAsync(jsonStream, MsrSerializerContext.Default.ResponsePackageListPackageAlbumInfo);
 
         if (result.IsSuccess())
         {
@@ -114,7 +115,7 @@ public static class SearchService
         }
 
         Stream jsonStream = await HttpClientProvider.HttpClient.GetStreamAsync($"search/news?keyword={keyword}");
-        ResponsePackage<ListPackage<NewsInfo>> result = await JsonSerializer.DeserializeAsync<ResponsePackage<ListPackage<NewsInfo>>>(jsonStream, CommonValues.DefaultJsonSerializerOptions);
+        ResponsePackage<ListPackage<NewsInfo>> result = await JsonSerializer.DeserializeAsync(jsonStream, MsrSerializerContext.Default.ResponsePackageListPackageNewsInfo);
 
         if (result.IsSuccess())
         {
@@ -148,7 +149,7 @@ public static class SearchService
         }
 
         Stream jsonStream = await HttpClientProvider.HttpClient.GetStreamAsync($"search/news?keyword={keyword}&lastCid={lastCid}");
-        ResponsePackage<ListPackage<NewsInfo>> result = await JsonSerializer.DeserializeAsync<ResponsePackage<ListPackage<NewsInfo>>>(jsonStream, CommonValues.DefaultJsonSerializerOptions);
+        ResponsePackage<ListPackage<NewsInfo>> result = await JsonSerializer.DeserializeAsync(jsonStream, MsrSerializerContext.Default.ResponsePackageListPackageNewsInfo);
 
         if (result.IsSuccess())
         {

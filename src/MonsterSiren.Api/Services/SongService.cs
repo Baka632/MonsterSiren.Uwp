@@ -2,6 +2,7 @@ using MonsterSiren.Api.Models.Song;
 using MonsterSiren.Api.Helpers.AudioHeaderParser;
 using Microsoft.IO;
 using System.Buffers;
+using MonsterSiren.Api.Helpers;
 
 namespace MonsterSiren.Api.Services;
 
@@ -38,7 +39,7 @@ public static partial class SongService
         }
 
         Stream jsonStream = await HttpClientProvider.HttpClient.GetStreamAsync($"song/{cid}");
-        ResponsePackage<SongDetail> result = await JsonSerializer.DeserializeAsync<ResponsePackage<SongDetail>>(jsonStream, CommonValues.DefaultJsonSerializerOptions);
+        ResponsePackage<SongDetail> result = await JsonSerializer.DeserializeAsync(jsonStream, MsrSerializerContext.Default.ResponsePackageSongDetail);
 
         if (result.IsSuccess())
         {
@@ -65,7 +66,7 @@ public static partial class SongService
     public static async Task<ListPackage<SongInfo>> GetAllSongsAsync()
     {
         Stream jsonStream = await HttpClientProvider.HttpClient.GetStreamAsync("songs");
-        ResponsePackage<ListPackage<SongInfo>> result = await JsonSerializer.DeserializeAsync<ResponsePackage<ListPackage<SongInfo>>>(jsonStream, CommonValues.DefaultJsonSerializerOptions);
+        ResponsePackage<ListPackage<SongInfo>> result = await JsonSerializer.DeserializeAsync(jsonStream, MsrSerializerContext.Default.ResponsePackageListPackageSongInfo);
 
         if (result.IsSuccess())
         {

@@ -55,12 +55,7 @@ public struct NewsInfo : IEquatable<NewsInfo>
     /// <inheritdoc/>
     public override readonly int GetHashCode()
     {
-        int hashCode = -442794702;
-        hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(Cid);
-        hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(Title);
-        hashCode = hashCode * -1521134295 + Category.GetHashCode();
-        hashCode = hashCode * -1521134295 + Date.GetHashCode();
-        return hashCode;
+        return HashCode.Combine(Cid, Title, Category, Date);
     }
 
     /// <summary>

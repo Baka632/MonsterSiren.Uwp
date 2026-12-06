@@ -66,14 +66,7 @@ public struct RecommendedNewsInfo : IEquatable<RecommendedNewsInfo>
     /// <inheritdoc/>
     public override readonly int GetHashCode()
     {
-        int hashCode = -982869227;
-        hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(Title);
-        hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(CoverUrl);
-        hashCode = hashCode * -1521134295 + Cover.GetHashCode();
-        hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(Description);
-        hashCode = hashCode * -1521134295 + Type.GetHashCode();
-        hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(Data);
-        return hashCode;
+        return HashCode.Combine(Title, CoverUrl, Cover, Description, Type, Data);
     }
 
     /// <summary>
@@ -143,10 +136,7 @@ public struct RecommendedNewsCoverInfo : IEquatable<RecommendedNewsCoverInfo>
     /// <inheritdoc/>
     public override readonly int GetHashCode()
     {
-        int hashCode = 1514157746;
-        hashCode = hashCode * -1521134295 + IsPrivate.GetHashCode();
-        hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(Path);
-        return hashCode;
+        return HashCode.Combine(IsPrivate, Path);
     }
 
     /// <summary>

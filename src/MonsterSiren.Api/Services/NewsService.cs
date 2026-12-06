@@ -1,4 +1,5 @@
 using MonsterSiren.Api.Models.News;
+using MonsterSiren.Api.Helpers;
 
 namespace MonsterSiren.Api.Services;
 
@@ -16,7 +17,7 @@ public static class NewsService
     public static async Task<IEnumerable<RecommendedNewsInfo>> GetRecommendedNewsAsync()
     {
         Stream jsonStream = await HttpClientProvider.HttpClient.GetStreamAsync("recommends");
-        ResponsePackage<IEnumerable<RecommendedNewsInfo>> result = await JsonSerializer.DeserializeAsync<ResponsePackage<IEnumerable<RecommendedNewsInfo>>>(jsonStream, CommonValues.DefaultJsonSerializerOptions);
+        ResponsePackage<IEnumerable<RecommendedNewsInfo>> result = await JsonSerializer.DeserializeAsync(jsonStream, MsrSerializerContext.Default.ResponsePackageIEnumerableRecommendedNewsInfo);
 
         if (result.IsSuccess())
         {
@@ -37,7 +38,7 @@ public static class NewsService
     public static async Task<ListPackage<NewsInfo>> GetNewsListAsync()
     {
         Stream jsonStream = await HttpClientProvider.HttpClient.GetStreamAsync("news");
-        ResponsePackage<ListPackage<NewsInfo>> result = await JsonSerializer.DeserializeAsync<ResponsePackage<ListPackage<NewsInfo>>>(jsonStream, CommonValues.DefaultJsonSerializerOptions);
+        ResponsePackage<ListPackage<NewsInfo>> result = await JsonSerializer.DeserializeAsync(jsonStream, MsrSerializerContext.Default.ResponsePackageListPackageNewsInfo);
 
         if (result.IsSuccess())
         {
@@ -65,7 +66,7 @@ public static class NewsService
         }
 
         Stream jsonStream = await HttpClientProvider.HttpClient.GetStreamAsync($"news?lastCid={lastCid}");
-        ResponsePackage<ListPackage<NewsInfo>> result = await JsonSerializer.DeserializeAsync<ResponsePackage<ListPackage<NewsInfo>>>(jsonStream, CommonValues.DefaultJsonSerializerOptions);
+        ResponsePackage<ListPackage<NewsInfo>> result = await JsonSerializer.DeserializeAsync(jsonStream, MsrSerializerContext.Default.ResponsePackageListPackageNewsInfo);
 
         if (result.IsSuccess())
         {
@@ -99,7 +100,7 @@ public static class NewsService
         }
 
         Stream jsonStream = await HttpClientProvider.HttpClient.GetStreamAsync($"news/{cid}");
-        ResponsePackage<NewsDetail> result = await JsonSerializer.DeserializeAsync<ResponsePackage<NewsDetail>>(jsonStream, CommonValues.DefaultJsonSerializerOptions);
+        ResponsePackage<NewsDetail> result = await JsonSerializer.DeserializeAsync(jsonStream, MsrSerializerContext.Default.ResponsePackageNewsDetail);
 
         if (result.IsSuccess())
         {

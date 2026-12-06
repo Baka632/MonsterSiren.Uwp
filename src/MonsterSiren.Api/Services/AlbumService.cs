@@ -1,3 +1,4 @@
+using MonsterSiren.Api.Helpers;
 using MonsterSiren.Api.Models.Album;
 
 namespace MonsterSiren.Api.Services;
@@ -16,7 +17,7 @@ public static class AlbumService
     public static async Task<IEnumerable<AlbumInfo>> GetAllAlbumsAsync()
     {
         Stream jsonStream = await HttpClientProvider.HttpClient.GetStreamAsync("albums");
-        ResponsePackage<IEnumerable<AlbumInfo>> result = await JsonSerializer.DeserializeAsync<ResponsePackage<IEnumerable<AlbumInfo>>>(jsonStream, CommonValues.DefaultJsonSerializerOptions);
+        ResponsePackage<IEnumerable<AlbumInfo>> result = await JsonSerializer.DeserializeAsync(jsonStream, MsrSerializerContext.Default.ResponsePackageIEnumerableAlbumInfo);
 
         if (result.IsSuccess())
         {
@@ -44,7 +45,7 @@ public static class AlbumService
         }
 
         Stream jsonStream = await HttpClientProvider.HttpClient.GetStreamAsync($"album/{cid}/data");
-        ResponsePackage<AlbumInfo> result = await JsonSerializer.DeserializeAsync<ResponsePackage<AlbumInfo>>(jsonStream, CommonValues.DefaultJsonSerializerOptions);
+        ResponsePackage<AlbumInfo> result = await JsonSerializer.DeserializeAsync(jsonStream, MsrSerializerContext.Default.ResponsePackageAlbumInfo);
 
         if (result.IsSuccess())
         {
@@ -78,7 +79,7 @@ public static class AlbumService
         }
 
         Stream jsonStream = await HttpClientProvider.HttpClient.GetStreamAsync($"album/{cid}/detail");
-        ResponsePackage<AlbumDetail> result = await JsonSerializer.DeserializeAsync<ResponsePackage<AlbumDetail>>(jsonStream, CommonValues.DefaultJsonSerializerOptions);
+        ResponsePackage<AlbumDetail> result = await JsonSerializer.DeserializeAsync(jsonStream, MsrSerializerContext.Default.ResponsePackageAlbumDetail);
 
         if (result.IsSuccess())
         {

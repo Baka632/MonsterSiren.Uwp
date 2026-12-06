@@ -136,7 +136,7 @@ internal static class Mp3HeaderParser
         return HasMpegSyncWord(buffer);
     }
 
-    private static bool HasMpegSyncWord(Span<byte> bytes)
+    private static bool HasMpegSyncWord(ReadOnlySpan<byte> bytes)
     {
         if (bytes.Length < 2)
         {
