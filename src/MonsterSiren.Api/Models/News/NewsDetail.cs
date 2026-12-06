@@ -1,42 +1,42 @@
-using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 
 namespace MonsterSiren.Api.Models.News;
 
 /// <summary>
 /// 提供新闻详细信息的结构。
 /// </summary>
-[DebuggerDisplay($"{{{nameof(GetDebuggerDisplay)}(),nq}}")]
-public struct NewsDetail : IEquatable<NewsDetail>
+public readonly record struct NewsDetail
 {
     /// <summary>
     /// 新闻的 CID。
     /// </summary>
-    public string Cid { get; set; } = string.Empty;
+    public required string Cid { get; init; }
     /// <summary>
     /// 新闻标题。
     /// </summary>
-    public string Title { get; set; } = string.Empty;
+    public required string Title { get; init; }
     /// <summary>
     /// 新闻分类。
     /// </summary>
     [JsonPropertyName("cate")]
-    public int Category { get; set; } = -1;
+    public required int Category { get; init; }
     /// <summary>
     /// 新闻作者。
     /// </summary>
-    public string Author { get; set; } = string.Empty;
+    public required string Author { get; init; }
     /// <summary>
     /// 新闻的 HTML 内容。
     /// </summary>
-    public string Content { get; set; } = string.Empty;
+    public required string Content { get; init; }
     /// <summary>
     /// 新闻日期。
     /// </summary>
-    public DateTimeOffset Date { get; set; }
+    public required DateTimeOffset Date { get; init; }
 
     /// <summary>
     /// 使用指定的参数构造 <see cref="NewsDetail"/> 的新实例。
     /// </summary>
+    [SetsRequiredMembers]
     public NewsDetail(string cid, string title, int category, string author, string content, DateTimeOffset date)
     {
         Cid = cid;
@@ -48,50 +48,8 @@ public struct NewsDetail : IEquatable<NewsDetail>
     }
 
     /// <inheritdoc/>
-    public override readonly bool Equals(object? obj)
+    public override string ToString()
     {
-        return obj is NewsDetail detail && Equals(detail);
-    }
-
-    /// <inheritdoc/>
-    public readonly bool Equals(NewsDetail other)
-    {
-        return Cid == other.Cid &&
-               Title == other.Title &&
-               Category == other.Category &&
-               Author == other.Author &&
-               Content == other.Content &&
-               Date.Equals(other.Date);
-    }
-
-    /// <inheritdoc/>
-    public override readonly int GetHashCode()
-    {
-        return HashCode.Combine(Cid, Title, Category, Author, Content, Date);
-    }
-
-    /// <summary>
-    /// 确定两个 <see cref="NewsDetail"/> 实例是否相等。
-    /// </summary>
-    /// <param name="left">第一个 <see cref="NewsDetail"/> 实例。</param>
-    /// <param name="right">第二个 <see cref="NewsDetail"/> 实例。</param>
-    public static bool operator ==(NewsDetail left, NewsDetail right)
-    {
-        return left.Equals(right);
-    }
-
-    /// <summary>
-    /// 确定两个 <see cref="NewsDetail"/> 实例是否不同。
-    /// </summary>
-    /// <param name="left">第一个 <see cref="NewsDetail"/> 实例。</param>
-    /// <param name="right">第二个 <see cref="NewsDetail"/> 实例。</param>
-    public static bool operator !=(NewsDetail left, NewsDetail right)
-    {
-        return !(left == right);
-    }
-
-    private readonly string GetDebuggerDisplay()
-    {
-        return $"{nameof(Cid)} = {Cid}, {nameof(Title)} = {Title}, {nameof(Date)} = {Date}, {nameof(Category)} = {Category}, {nameof(Author)} = {Author}";
+        return $"Cid = {Cid}, Title = {Title}, Date = {Date}, Category = {Category}";
     }
 }

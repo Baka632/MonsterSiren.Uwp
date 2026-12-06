@@ -6,33 +6,26 @@ namespace MonsterSiren.Api.Models;
 /// 为服务器响应提供通用模型。
 /// </summary>
 /// <typeparam name="T">响应中数据的类型。</typeparam>
-public struct ResponsePackage<T>
+public readonly struct ResponsePackage<T>
 {
     /// <summary>
     /// 响应代码。
     /// </summary>
-    public int Code { get; set; } = -1;
+    /// <remarks>
+    /// 在特别的情况下，这个属性可能不存在，因此它是可空的。
+    /// </remarks>
+    public int? Code { get; init; }
 
     /// <summary>
     /// 响应消息。
     /// </summary>
     [JsonPropertyName("msg")]
-    public string Message { get; set; } = string.Empty;
+    public required string Message { get; init; }
 
     /// <summary>
     /// 响应中的实际数据。
     /// </summary>
-    public T? Data { get; set; } = default;
-
-    /// <summary>
-    /// 使用指定的参数构造 <see cref="ResponsePackage{T}"/> 的新实例。
-    /// </summary>
-    public ResponsePackage(int code, string message, T? data)
-    {
-        Code = code;
-        Message = message;
-        Data = data;
-    }
+    public T? Data { get; init; }
 
     /// <summary>
     /// 确定操作是否成功。
