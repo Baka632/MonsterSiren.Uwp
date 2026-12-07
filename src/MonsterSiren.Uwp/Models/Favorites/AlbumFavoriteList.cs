@@ -50,13 +50,13 @@ public sealed class AlbumFavoriteList : FavoriteList<AlbumFavoriteItem>, IEquata
 
     public override int GetHashCode()
     {
-        int hashCode = -1903991810;
-        hashCode = hashCode * -1521134295 + Count.GetHashCode();
+        HashCode hashCode = new();
+        hashCode.Add(Count);
         foreach (AlbumFavoriteItem item in Items)
         {
-            hashCode = hashCode * -1521134295 + EqualityComparer<AlbumFavoriteItem>.Default.GetHashCode(item);
+            hashCode.Add(item);
         }
-        return hashCode;
+        return hashCode.ToHashCode();
     }
 
     public static bool operator ==(AlbumFavoriteList left, AlbumFavoriteList right) => EqualityComparer<AlbumFavoriteList>.Default.Equals(left, right);

@@ -17,7 +17,6 @@ public static class PlaylistService
 
     public const string PlaylistFileExtension = ".sora-playlist";
     private static readonly SemaphoreSlim playlistFileSemaphore = new(1);
-    private static string _playlistSavePath;
 
     /// <summary>
     /// 当前可用的播放列表集合。
@@ -34,11 +33,11 @@ public static class PlaylistService
     /// </summary>
     public static string PlaylistSavePath
     {
-        get => _playlistSavePath;
+        get;
         set
         {
             SettingsHelper.Set(CommonValues.PlaylistSavePathSettingsKey, value);
-            _playlistSavePath = value;
+            field = value;
             PlaylistPathRedirected = false;
         }
     }

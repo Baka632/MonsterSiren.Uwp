@@ -87,14 +87,15 @@ public sealed class SongFavoriteList : FavoriteList<SongFavoriteItem>, IEquatabl
 
     public override int GetHashCode()
     {
-        int hashCode = 230909774;
-        hashCode = hashCode * -1521134295 + TotalDuration.GetHashCode();
-        hashCode = hashCode * -1521134295 + Count.GetHashCode();
+        HashCode hashCode = new();
+        hashCode.Add(TotalDuration);
+        hashCode.Add(Count);
+
         foreach (SongFavoriteItem item in Items)
         {
-            hashCode = hashCode * -1521134295 + EqualityComparer<SongFavoriteItem>.Default.GetHashCode(item);
+            hashCode.Add(item);
         }
-        return hashCode;
+        return hashCode.ToHashCode();
     }
 
     public static bool operator ==(SongFavoriteList left, SongFavoriteList right)
