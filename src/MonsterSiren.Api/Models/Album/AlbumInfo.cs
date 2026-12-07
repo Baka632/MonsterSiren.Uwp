@@ -1,4 +1,4 @@
-using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using MonsterSiren.Api.Helpers.Converters;
 
 namespace MonsterSiren.Api.Models.Album;
@@ -6,57 +6,55 @@ namespace MonsterSiren.Api.Models.Album;
 /// <summary>
 /// 提供专辑基本信息的结构。
 /// </summary>
-[DebuggerDisplay($"{{{nameof(GetDebuggerDisplay)}(),nq}}")]
-public struct AlbumInfo : IEquatable<AlbumInfo>
+public readonly record struct AlbumInfo
 {
     /// <summary>
     /// 专辑的 CID。
     /// </summary>
-    public string Cid { get; set; } = string.Empty;
+    public required string Cid { get; init; }
     /// <summary>
     /// 专辑名称。
     /// </summary>
-    public string Name { get; set; } = string.Empty;
+    public required string Name { get; init; }
     /// <summary>
     /// 专辑引言。
     /// </summary>
-    public string Intro { get; set; } = string.Empty;
+    public string? Intro { get; init; }
     /// <summary>
     /// Belong（TBD）
     /// </summary>
-    public string Belong { get; set; } = string.Empty;
+    public string? Belong { get; init; }
     /// <summary>
     /// 专辑封面的 Uri。
     /// </summary>
-    public string CoverUrl { get; set; } = string.Empty;
+    public required string CoverUrl { get; init; }
     /// <summary>
     /// 专辑大图封面的 Uri。
     /// </summary>
-    public string CoverDeUrl { get; set; } = string.Empty;
+    public string? CoverDeUrl { get; init; }
     /// <summary>
     /// 专辑艺术家。
     /// </summary>
     [JsonConverter(typeof(InternedStringArrayConverter))]
-    public IEnumerable<string> Artistes { get; set; } = [];
+    public required IEnumerable<string> Artistes { get; init; }
 
     /// <summary>
     /// 使用指定的参数构造 <see cref="AlbumInfo"/> 的新实例。
     /// </summary>
-    public AlbumInfo(string cid, string name, string intro, string belong, string coverUrl, string coverDeUrl, IEnumerable<string> artistes)
+    [SetsRequiredMembers]
+    public AlbumInfo(string cid, string name, string? intro, string? belong, string coverUrl, string? coverDeUrl, IEnumerable<string> artistes)
     {
+        ArgumentException.ThrowIfNullOrWhiteSpace(cid);
+        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        ArgumentException.ThrowIfNullOrWhiteSpace(coverUrl);
+
         Cid = cid;
         Name = name;
         Intro = intro;
         Belong = belong;
         CoverUrl = coverUrl;
         CoverDeUrl = coverDeUrl;
-        Artistes = artistes;
-    }
-
-    /// <inheritdoc/>
-    public override readonly bool Equals(object? obj)
-    {
-        return obj is AlbumInfo info && Equals(info);
+        Artistes = artistes ?? throw new ArgumentNullException(nameof(artistes));
     }
 
     /// <inheritdoc/>
@@ -78,42 +76,18 @@ public struct AlbumInfo : IEquatable<AlbumInfo>
     /// <inheritdoc/>
     public override readonly int GetHashCode()
     {
-        int hashCode = 45371074;
-        hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(Cid);
-        hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(Name);
-        hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(Intro);
-        hashCode = hashCode * -1521134295 + EqualityComparer<string?>.Default.GetHashCode(Belong);
-        hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(CoverUrl);
-        hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(CoverDeUrl);
+        HashCode hashCode = new();
+        hashCode.Add(Cid);
+        hashCode.Add(Name);
+        hashCode.Add(Intro);
+        hashCode.Add(Belong);
+        hashCode.Add(CoverUrl);
+        hashCode.Add(CoverDeUrl);
+
         foreach (string artist in Artistes)
         {
-            hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(artist);
+            hashCode.Add(artist);
         }
-        return hashCode;
-    }
-
-    /// <summary>
-    /// 确定两个 <see cref="AlbumInfo"/> 实例是否相等。
-    /// </summary>
-    /// <param name="left">第一个 <see cref="AlbumInfo"/> 实例。</param>
-    /// <param name="right">第二个 <see cref="AlbumInfo"/> 实例。</param>
-    public static bool operator ==(AlbumInfo left, AlbumInfo right)
-    {
-        return left.Equals(right);
-    }
-
-    /// <summary>
-    /// 确定两个 <see cref="AlbumInfo"/> 实例是否不同。
-    /// </summary>
-    /// <param name="left">第一个 <see cref="AlbumInfo"/> 实例。</param>
-    /// <param name="right">第二个 <see cref="AlbumInfo"/> 实例。</param>
-    public static bool operator !=(AlbumInfo left, AlbumInfo right)
-    {
-        return !(left == right);
-    }
-
-    private readonly string GetDebuggerDisplay()
-    {
-        return $"{nameof(Cid)} = {Cid}, {nameof(Name)} = {Name}, {nameof(Intro)} = {Intro}, {nameof(Belong)} = {Belong}, {nameof(CoverUrl)} = {CoverUrl}, {nameof(CoverDeUrl)} = {CoverDeUrl}, {nameof(Artistes)} Count = {Artistes.Count()}";
+        return hashCode.ToHashCode();
     }
 }

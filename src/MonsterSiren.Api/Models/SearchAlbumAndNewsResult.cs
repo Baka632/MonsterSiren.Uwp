@@ -6,14 +6,14 @@ namespace MonsterSiren.Api.Models;
 /// <summary>
 /// 表示搜索专辑及新闻的结果。
 /// </summary>
-public struct SearchAlbumAndNewsResult(ListPackage<AlbumInfo> albums, ListPackage<NewsInfo> news)
+public readonly struct SearchAlbumAndNewsResult
 {
     /// <summary>
     /// 专辑信息列表。
     /// </summary>
-    public ListPackage<AlbumInfo> Albums { get; set; } = albums;
+    public required ListPackage<AlbumInfo> Albums { get; init; }
     /// <summary>
     /// 新闻信息列表。
     /// </summary>
-    public ListPackage<NewsInfo> News { get; set; } = news;
+    public required ListPackage<NewsInfo> News { get; init; }
 }

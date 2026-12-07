@@ -1,51 +1,56 @@
-using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 
 namespace MonsterSiren.Api.Models.Song;
 
 /// <summary>
 /// 提供歌曲详细信息的结构。
 /// </summary>
-[DebuggerDisplay($"{{{nameof(GetDebuggerDisplay)}(),nq}}")]
-public struct SongDetail : IEquatable<SongDetail>
+public readonly record struct SongDetail
 {
     /// <summary>
     /// 歌曲的 CID。
     /// </summary>
-    public string Cid { get; set; } = string.Empty;
+    public required string Cid { get; init; }
     /// <summary>
     /// 歌曲名称。
     /// </summary>
-    public string Name { get; set; } = string.Empty;
+    public required string Name { get; init; }
     /// <summary>
     /// 歌曲所属专辑 CID。
     /// </summary>
-    public string AlbumCid { get; set; } = string.Empty;
+    public required string AlbumCid { get; init; }
     /// <summary>
     /// 歌曲音频文件的 Uri。
     /// </summary>
-    public string SourceUrl { get; set; } = string.Empty;
+    public required string SourceUrl { get; init; }
     /// <summary>
     /// 歌曲歌词文件的 Uri。
     /// </summary>
-    public string LyricUrl { get; set; } = string.Empty;
+    public required string? LyricUrl { get; init; }
     /// <summary>
     /// 歌曲 MV 的 Uri。
     /// </summary>
-    public string MvUrl { get; set; } = string.Empty;
+    public required string? MvUrl { get; init; }
     /// <summary>
     /// 歌曲 MV 封面的 Uri。
     /// </summary>
-    public string MvCoverUrl { get; set; } = string.Empty;
+    public required string? MvCoverUrl { get; init; }
     /// <summary>
     /// 歌曲艺术家。
     /// </summary>
-    public IEnumerable<string> Artists { get; set; } = [];
+    public required IEnumerable<string> Artists { get; init; }
 
     /// <summary>
     /// 使用指定的参数构造 <see cref="SongDetail"/> 的新实例。
     /// </summary>
-    public SongDetail(string cid, string name, string albumCid, string sourceUrl, string lyricUrl, string mvUrl, string mvCoverUrl, IEnumerable<string> artists)
+    [SetsRequiredMembers]
+    public SongDetail(string cid, string name, string albumCid, string sourceUrl, string? lyricUrl, string? mvUrl, string? mvCoverUrl, IEnumerable<string> artists)
     {
+        ArgumentException.ThrowIfNullOrWhiteSpace(cid);
+        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        ArgumentException.ThrowIfNullOrWhiteSpace(albumCid);
+        ArgumentException.ThrowIfNullOrWhiteSpace(sourceUrl);
+
         Cid = cid;
         Name = name;
         AlbumCid = albumCid;
@@ -53,13 +58,7 @@ public struct SongDetail : IEquatable<SongDetail>
         LyricUrl = lyricUrl;
         MvUrl = mvUrl;
         MvCoverUrl = mvCoverUrl;
-        Artists = artists;
-    }
-
-    /// <inheritdoc/>
-    public override readonly bool Equals(object? obj)
-    {
-        return obj is SongDetail detail && Equals(detail);
+        Artists = artists ?? throw new ArgumentNullException(nameof(artists));
     }
 
     /// <inheritdoc/>
@@ -82,45 +81,21 @@ public struct SongDetail : IEquatable<SongDetail>
     /// <inheritdoc/>
     public readonly override int GetHashCode()
     {
-        int hashCode = -1912451913;
-        hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(Cid);
-        hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(Name);
-        hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(AlbumCid);
-        hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(SourceUrl);
-        hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(LyricUrl);
-        hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(MvUrl);
-        hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(MvCoverUrl);
+        HashCode hashCode = new();
+        hashCode.Add(Cid);
+        hashCode.Add(Name);
+        hashCode.Add(AlbumCid);
+        hashCode.Add(SourceUrl);
+        hashCode.Add(LyricUrl);
+        hashCode.Add(MvUrl);
+        hashCode.Add(MvCoverUrl);
+
         foreach (string artist in Artists)
         {
-            hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(artist);
+            hashCode.Add(artist);
         }
 
-        return hashCode;
-    }
-
-    /// <summary>
-    /// 确定两个 <see cref="SongDetail"/> 实例是否相等。
-    /// </summary>
-    /// <param name="left">第一个 <see cref="SongDetail"/> 实例。</param>
-    /// <param name="right">第二个 <see cref="SongDetail"/> 实例。</param>
-    public static bool operator ==(SongDetail left, SongDetail right)
-    {
-        return left.Equals(right);
-    }
-
-    /// <summary>
-    /// 确定两个 <see cref="SongDetail"/> 实例是否不同。
-    /// </summary>
-    /// <param name="left">第一个 <see cref="SongDetail"/> 实例。</param>
-    /// <param name="right">第二个 <see cref="SongDetail"/> 实例。</param>
-    public static bool operator !=(SongDetail left, SongDetail right)
-    {
-        return !(left == right);
-    }
-
-    private readonly string GetDebuggerDisplay()
-    {
-        return $"{nameof(Cid)} = {Cid}, {nameof(Name)} = {Name}, {nameof(AlbumCid)} = {AlbumCid}, {nameof(SourceUrl)} = {SourceUrl}, {nameof(LyricUrl)} = {LyricUrl}, {nameof(MvUrl)} = {MvUrl}, {nameof(MvCoverUrl)} = {MvCoverUrl}, {nameof(Artists)} Count = {Artists.Count()}";
+        return hashCode.ToHashCode();
     }
 }
 
