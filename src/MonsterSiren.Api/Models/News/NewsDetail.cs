@@ -50,6 +50,6 @@ public readonly record struct NewsDetail
     /// <inheritdoc/>
     public override string ToString()
     {
-        return $"Cid = {Cid}, Title = {Title}, Date = {Date}, Category = {Category}";
+        return $"Cid = {Cid}, Title = {Title}, Date = {Date}, Category = {Category}, Author = {Author}, Content = {(Content.Length > 10 ? $"{Content[..10]}......<已裁剪 Trimmed>" : Content)}";
     }
 }

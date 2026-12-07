@@ -1,6 +1,7 @@
 using MonsterSiren.Api.Helpers;
 using MonsterSiren.Api.Models.Album;
 using MonsterSiren.Api.Models.News;
+using System.Net;
 
 namespace MonsterSiren.Api.Services;
 
@@ -24,7 +25,7 @@ public static class SearchService
             throw new ArgumentNullException(nameof(keyword), "搜索关键字不能为 null 或空白。");
         }
 
-        Stream jsonStream = await HttpClientProvider.HttpClient.GetStreamAsync($"search?keyword={keyword}");
+        Stream jsonStream = await HttpClientProvider.HttpClient.GetStreamAsync($"search?keyword={WebUtility.UrlEncode(keyword)}");
         ResponsePackage<SearchAlbumAndNewsResult> result = await JsonSerializer.DeserializeAsync(jsonStream, MsrSerializerContext.Default.ResponsePackageSearchAlbumAndNewsResult);
 
         if (result.IsSuccess())
@@ -52,7 +53,7 @@ public static class SearchService
             throw new ArgumentNullException(nameof(keyword), "搜索关键字不能为 null 或空白。");
         }
 
-        Stream jsonStream = await HttpClientProvider.HttpClient.GetStreamAsync($"search/album?keyword={keyword}");
+        Stream jsonStream = await HttpClientProvider.HttpClient.GetStreamAsync($"search/album?keyword={WebUtility.UrlEncode(keyword)}");
         ResponsePackage<ListPackage<AlbumInfo>> result = await JsonSerializer.DeserializeAsync(jsonStream, MsrSerializerContext.Default.ResponsePackageListPackageAlbumInfo);
 
         if (result.IsSuccess())
@@ -86,7 +87,7 @@ public static class SearchService
             throw new ArgumentNullException(nameof(lastCid), $"“{nameof(lastCid)}”不能为 null 或空白。");
         }
 
-        Stream jsonStream = await HttpClientProvider.HttpClient.GetStreamAsync($"search/album?keyword={keyword}&lastCid={lastCid}");
+        Stream jsonStream = await HttpClientProvider.HttpClient.GetStreamAsync($"search/album?keyword={WebUtility.UrlEncode(keyword)}&lastCid={lastCid}");
         ResponsePackage<ListPackage<AlbumInfo>> result = await JsonSerializer.DeserializeAsync(jsonStream, MsrSerializerContext.Default.ResponsePackageListPackageAlbumInfo);
 
         if (result.IsSuccess())
@@ -114,7 +115,7 @@ public static class SearchService
             throw new ArgumentNullException(nameof(keyword), "搜索关键字不能为 null 或空白。");
         }
 
-        Stream jsonStream = await HttpClientProvider.HttpClient.GetStreamAsync($"search/news?keyword={keyword}");
+        Stream jsonStream = await HttpClientProvider.HttpClient.GetStreamAsync($"search/news?keyword={WebUtility.UrlEncode(keyword)}");
         ResponsePackage<ListPackage<NewsInfo>> result = await JsonSerializer.DeserializeAsync(jsonStream, MsrSerializerContext.Default.ResponsePackageListPackageNewsInfo);
 
         if (result.IsSuccess())
@@ -148,7 +149,7 @@ public static class SearchService
             throw new ArgumentNullException(nameof(lastCid), $"“{nameof(lastCid)}”不能为 null 或空白。");
         }
 
-        Stream jsonStream = await HttpClientProvider.HttpClient.GetStreamAsync($"search/news?keyword={keyword}&lastCid={lastCid}");
+        Stream jsonStream = await HttpClientProvider.HttpClient.GetStreamAsync($"search/news?keyword={WebUtility.UrlEncode(keyword)}&lastCid={lastCid}");
         ResponsePackage<ListPackage<NewsInfo>> result = await JsonSerializer.DeserializeAsync(jsonStream, MsrSerializerContext.Default.ResponsePackageListPackageNewsInfo);
 
         if (result.IsSuccess())

@@ -82,8 +82,7 @@ public static partial class SongService
     /// 通过部分读取文件，获取歌曲时长。
     /// </summary>
     /// <remarks>
-    /// <para>本方法至多通过网络读取 512 KB 的数据，如果仍无法解析出时长，则会抛出 <see cref="InvalidOperationException"/>。</para>
-    /// <para>请在此情况下下载完整文件后交由其他库解析。</para>
+    /// <para>本方法至多通过网络读取 512 KB 的数据，如果仍无法解析出时长，则会抛出 <see cref="InvalidOperationException"/>。这种情况下，请下载完整文件后交由其他库解析。</para>
     /// </remarks>
     /// <param name="uri">歌曲文件的 <see cref="Uri"/>。</param>
     /// <returns>歌曲的时长。</returns>
