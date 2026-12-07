@@ -18,17 +18,6 @@ namespace MonsterSiren.Uwp.Services;
 public static class DownloadService
 {
     private static bool _isInitialized;
-    private static string _downloadPath;
-    private static bool _keepRawMusicFileAfterTranscode;
-    private static bool _downloadLyric = true;
-    private static bool _transcodeDownloadedItem = true;
-    private static bool _replaceInvalidCharInFileName = true;
-    private static bool _allowUnnecessaryTranscode = true;
-    private static bool _saveCoverFileWhenDownload;
-    private static AudioFormat _transcodeFormat;
-    private static AudioEncodingQuality _transcodeQuality = AudioEncodingQuality.High;
-    private static string _musicFileTemplateString;
-    private static string _musicAlbumFolderNameTemplateString;
     private static readonly BackgroundDownloader Downloader = new()
     {
         CostPolicy = BackgroundTransferCostPolicy.Always
@@ -41,11 +30,11 @@ public static class DownloadService
     /// </summary>
     public static string DownloadPath
     {
-        get => _downloadPath;
+        get;
         set
         {
             SettingsHelper.Set(CommonValues.MusicDownloadPathSettingsKey, value);
-            _downloadPath = value;
+            field = value;
             DownloadPathRedirected = false;
         }
     }
@@ -55,37 +44,37 @@ public static class DownloadService
     /// </summary>
     public static bool DownloadLyric
     {
-        get => _downloadLyric;
+        get;
         set
         {
             SettingsHelper.Set(CommonValues.MusicDownloadLyricSettingsKey, value);
-            _downloadLyric = value;
+            field = value;
         }
-    }
+    } = true;
 
     /// <summary>
     /// 指示是否转码下载项的值。
     /// </summary>
     public static bool TranscodeDownloadedItem
     {
-        get => _transcodeDownloadedItem;
+        get;
         set
         {
             SettingsHelper.Set(CommonValues.MusicTranscodeDownloadedItemSettingsKey, value);
-            _transcodeDownloadedItem = value;
+            field = value;
         }
-    }
+    } = true;
 
     /// <summary>
     /// 获取或设置转码操作要使用的音频格式。
     /// </summary>
     public static AudioFormat TranscodeFormat
     {
-        get => _transcodeFormat;
+        get;
         set
         {
             SettingsHelper.Set(CommonValues.MusicTranscodeFormatSettingsKey, value.ToString());
-            _transcodeFormat = value;
+            field = value;
         }
     }
 
@@ -94,24 +83,24 @@ public static class DownloadService
     /// </summary>
     public static AudioEncodingQuality TranscodeQuality
     {
-        get => _transcodeQuality;
+        get;
         set
         {
             SettingsHelper.Set(CommonValues.MusicTranscodeQualitySettingsKey, value.ToString());
-            _transcodeQuality = value;
+            field = value;
         }
-    }
+    } = AudioEncodingQuality.High;
 
     /// <summary>
     /// 指示在转码后是否保留原始音乐文件的值。
     /// </summary>
     public static bool KeepRawMusicFileAfterTranscode
     {
-        get => _keepRawMusicFileAfterTranscode;
+        get;
         set
         {
             SettingsHelper.Set(CommonValues.MusicTranscodeKeepWavFileSettingsKey, value);
-            _keepRawMusicFileAfterTranscode = value;
+            field = value;
         }
     }
 
@@ -120,24 +109,24 @@ public static class DownloadService
     /// </summary>
     public static bool ReplaceInvalidCharInFileName
     {
-        get => _replaceInvalidCharInFileName;
+        get;
         set
         {
             SettingsHelper.Set(CommonValues.MusicReplaceInvalidCharInDownloadedFileNameSettingsKey, value);
-            _replaceInvalidCharInFileName = value;
+            field = value;
         }
-    }
+    } = true;
 
     /// <summary>
     /// 指示是否允许不必要的转码。
     /// </summary>
     public static bool AllowUnnecessaryTranscode
     {
-        get => _allowUnnecessaryTranscode;
+        get;
         set
         {
             SettingsHelper.Set(CommonValues.MusicAllowUnnecessaryTranscodeSettingsKey, value);
-            _allowUnnecessaryTranscode = value;
+            field = value;
         }
     }
 
@@ -146,11 +135,11 @@ public static class DownloadService
     /// </summary>
     public static bool SaveCoverFileWhenDownload
     {
-        get => _saveCoverFileWhenDownload;
+        get;
         set
         {
             SettingsHelper.Set(CommonValues.MusicSaveCoverFileWhenDownloadSettingsKey, value);
-            _saveCoverFileWhenDownload = value;
+            field = value;
         }
     }
 
@@ -159,11 +148,11 @@ public static class DownloadService
     /// </summary>
     public static string MusicFileTemplateString
     {
-        get => _musicFileTemplateString;
+        get;
         set
         {
             SettingsHelper.Set(CommonValues.MusicFileTemplateStringSettingsKey, value);
-            _musicFileTemplateString = value;
+            field = value;
         }
     }
 
@@ -172,11 +161,11 @@ public static class DownloadService
     /// </summary>
     public static string MusicAlbumFolderNameTemplateString
     {
-        get => _musicAlbumFolderNameTemplateString;
+        get;
         set
         {
             SettingsHelper.Set(CommonValues.MusicAlbumFolderTemplateStringSettingsKey, value);
-            _musicAlbumFolderNameTemplateString = value;
+            field = value;
         }
     }
 
@@ -557,8 +546,8 @@ public static class DownloadService
                 await infoFile.DeleteAsync(StorageDeleteOption.PermanentDelete);
             }
 
-            if (!(await albumFolder.GetFoldersAsync()).Any()
-                && !(await albumFolder.GetFilesAsync()).Any())
+            if ((await albumFolder.GetFoldersAsync()).Count == 0
+                && (await albumFolder.GetFilesAsync()).Count == 0)
             {
                 await albumFolder.DeleteAsync(StorageDeleteOption.PermanentDelete);
             }

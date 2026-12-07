@@ -10,7 +10,7 @@ namespace MonsterSiren.Uwp.Models.Playlists;
 /// <param name="SongTitle">歌曲标题。</param>
 /// <param name="AlbumTitle">专辑标题。</param>
 /// <param name="SongDuration">歌曲时长。</param>
-public record struct PlaylistItem(string SongCid, string AlbumCid, string SongTitle, string AlbumTitle, TimeSpan SongDuration)
+public readonly record struct PlaylistItem(string SongCid, string AlbumCid, string SongTitle, string AlbumTitle, TimeSpan SongDuration)
 {
     /// <summary>
     /// 指示此播放列表项目是否损坏。

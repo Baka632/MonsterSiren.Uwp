@@ -1,4 +1,4 @@
-﻿namespace MonsterSiren.Uwp.Helpers.Converters;
+namespace MonsterSiren.Uwp.Helpers.Converters;
 
 public sealed class NewsCategoryToStringConverter : IValueConverter
 {

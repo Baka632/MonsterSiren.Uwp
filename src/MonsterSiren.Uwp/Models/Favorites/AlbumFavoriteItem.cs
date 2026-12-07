@@ -23,22 +23,27 @@ public record struct AlbumFavoriteItem(
 
     public readonly bool Equals(AlbumFavoriteItem other)
     {
+        bool isArtistsEqual = Artistes is not null && other.Artistes is not null
+            ? Artistes.SequenceEqual(other.Artistes)
+            : ReferenceEquals(Artistes, other.Artistes);
+
         return AlbumCid == other.AlbumCid
             && AlbumName == other.AlbumName
             && IsCorruptedItem == other.IsCorruptedItem
-            && Artistes.SequenceEqual(other.Artistes);
+            && isArtistsEqual;
     }
 
     public override readonly int GetHashCode()
     {
-        int hashCode = 1534145849;
-        hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(AlbumCid);
-        hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(AlbumName);
-        foreach (string artist in Artistes)
+        HashCode hashcode = new();
+        hashcode.Add(AlbumCid);
+        hashcode.Add(AlbumName);
+        hashcode.Add(IsCorruptedItem);
+
+        foreach (string artist in Artistes ?? [])
         {
-            hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(artist);
+            hashcode.Add(artist);
         }
-        hashCode = hashCode * -1521134295 + IsCorruptedItem.GetHashCode();
-        return hashCode;
+        return hashcode.ToHashCode();
     }
 }

@@ -10,10 +10,6 @@ namespace MonsterSiren.Uwp.Models;
 /// </summary>
 public sealed record DownloadItem : INotifyPropertyChanged
 {
-    private double _progress;
-    private DownloadItemState _state = DownloadItemState.Paused;
-    private Exception _errorException;
-
     public event PropertyChangedEventHandler PropertyChanged;
 
     /// <summary>
@@ -34,12 +30,12 @@ public sealed record DownloadItem : INotifyPropertyChanged
     /// </summary>
     public double Progress
     {
-        get => _progress;
+        get;
         set
         {
-            if (_progress != value)
+            if (field != value)
             {
-                _progress = value;
+                field = value;
                 OnPropertiesChanged();
                 EnsureStatus();
             }
@@ -51,12 +47,12 @@ public sealed record DownloadItem : INotifyPropertyChanged
     /// </summary>
     public DownloadItemState State
     {
-        get => _state;
+        get;
         internal set
         {
-            if (_state != value)
+            if (field != value)
             {
-                _state = value;
+                field = value;
                 OnPropertiesChanged();
             }
         }
@@ -67,12 +63,12 @@ public sealed record DownloadItem : INotifyPropertyChanged
     /// </summary>
     public Exception ErrorException
     {
-        get => _errorException;
+        get;
         internal set
         {
-            if (_errorException != value)
+            if (field != value)
             {
-                _errorException = value;
+                field = value;
                 OnPropertiesChanged();
             }
         }

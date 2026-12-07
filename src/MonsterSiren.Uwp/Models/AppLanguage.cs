@@ -7,7 +7,7 @@ namespace MonsterSiren.Uwp.Models;
 /// 表示应用支持的语言。
 /// </summary>
 [DebuggerDisplay($"{{{nameof(GetDebuggerDisplay)}(),nq}}")]
-public struct AppLanguage : IEquatable<AppLanguage>
+public readonly struct AppLanguage : IEquatable<AppLanguage>
 {
     /// <summary>
     /// 表示使用系统默认语言。
@@ -37,11 +37,12 @@ public struct AppLanguage : IEquatable<AppLanguage>
     /// <summary>
     /// 形如“en-US”的语言名称。
     /// </summary>
-    public string Name { get; private set; }
+    public string Name { get; init; }
+
     /// <summary>
     /// 语言的显示名称。
     /// </summary>
-    public string DisplayName { get; private set; }
+    public string DisplayName { get; init; }
 
     public override readonly bool Equals(object obj)
     {
@@ -55,7 +56,9 @@ public struct AppLanguage : IEquatable<AppLanguage>
 
     public override readonly int GetHashCode()
     {
-        return 539060726 + EqualityComparer<string>.Default.GetHashCode(Name);
+        HashCode hashCode = new();
+        hashCode.Add(Name);
+        return hashCode.ToHashCode();
     }
 
     public static bool operator ==(AppLanguage left, AppLanguage right)
